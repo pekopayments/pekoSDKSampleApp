@@ -1,5 +1,6 @@
 package com.peko.partnersample
 
+import android.annotation.SuppressLint
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import com.pekopayment.client.PekoSdkContract
 import com.pekopayment.client.PekoSdkResult
 import kotlinx.coroutines.launch
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 fun MainScreen() {
     val context = LocalContext.current
