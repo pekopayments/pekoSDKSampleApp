@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Peko Partner Sample</string>
+    <string name="open_peko">Open Peko</string>
+    <string name="log_out">Log out</string>
+    <string name="logged_out">Logged out of Peko</string>
+    <string name="token_missing">No Peko token. Connect your server in PekoTokenProvider.kt.</string>
+    <string name="peko_error">Peko closed with an error: %1$s (ref: %2$s)</string>
+</resources>
