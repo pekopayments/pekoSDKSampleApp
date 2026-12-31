@@ -20,6 +20,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        // For testing only: ./gradlew installDebug -PpekoTestToken=<token>
         buildConfigField("String", "PEKO_TEST_TOKEN", "\"\"")
     }
 

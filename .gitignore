@@ -12,3 +12,4 @@
 *.keystore
 *.pem
 local.properties
+/token-generator/

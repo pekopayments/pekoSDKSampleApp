@@ -2,6 +2,11 @@
 
 A Sample Android app that demonstrates how to setup the Peko SDK in your app.
 
+> [!IMPORTANT]
+> **You must implement token generation yourself.** Peko opens only with a token signed by your
+> server, and this sample doesn't include that code. Until you add it, **Open Peko** shows a
+> "No Peko token" message. See [Generate a token on your server](#4-generate-a-token-on-your-server).
+
 - [Run the sample](#run-the-sample-app)
 - [Add the SDK to your app](#add-the-sdk-to-your-app)
 
@@ -32,9 +37,8 @@ A Sample Android app that demonstrates how to setup the Peko SDK in your app.
    ./gradlew installDebug
    ```
 
-**Open Peko** shows a "No Peko token" message until you connect your server in
-[`PekoTokenProvider.kt`](app/src/main/java/com/peko/partnersample/PekoTokenProvider.kt). The app
-doesn't generate tokens itself, because they must be signed on your server.
+To open Peko, [generate a token on your server](#4-generate-a-token-on-your-server) and return it from
+[`PekoTokenProvider.kt`](app/src/main/java/com/peko/partnersample/PekoTokenProvider.kt).
 
 To try Peko before your server is connected, pass a token you already have to a debug build:
 
@@ -151,15 +155,18 @@ Register the class in `AndroidManifest.xml`:
 - The environment can't be changed until the app restarts. Calling `initialize` again with a
   different one throws an `IllegalStateException`.
 
-### 4. Get a token from your server
+### 4. Generate a token on your server
 
-Peko signs the user in with a token that your server creates and signs. Your app requests it from
-your server and passes it to the SDK.
+> [!IMPORTANT]
+> Generate and sign the token on your server, never in the app. Anyone can extract a private key from
+> an APK and use it to sign in as your users.
 
-- Never sign tokens in the app or put your private key in it. Anyone can extract it from the APK.
-- Tokens are short-lived and can be used only once. Request a new one each time you open Peko.
+Before you start, ask your Peko contact for your partner ID and issuer name, and send them your public
+key. Never share your private key.
 
-Ask your Peko contact for the token format and to register your public key.
+In the app, call your endpoint each time the user opens Peko. A token expires within minutes and works
+only once, so don't store or reuse it. In this sample, the call belongs in
+[`PekoTokenProvider.kt`](app/src/main/java/com/peko/partnersample/PekoTokenProvider.kt).
 
 ### 5. Open Peko
 

@@ -10,5 +10,5 @@ object PekoTokenProvider {
      *
      * @return the token, or null if it couldn't be fetched.
      */
-    suspend fun fetchToken(): String? = TODO("Implement token fetching")
+    suspend fun fetchToken(): String? = BuildConfig.PEKO_TEST_TOKEN.ifEmpty { null }
 }
