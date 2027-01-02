@@ -9,7 +9,7 @@ activityCompose = "1.13.1"
 kotlin = "2.2.21"
 ksp = "2.3.6"
 hilt = "2.59.2"
-pekosdk = "1.02.02"
+pekosdk = "1.02.03"
 composeBom = "2026.02.01"
 
 [libraries]

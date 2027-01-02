@@ -54,7 +54,8 @@ Tokens expire within minutes and work only once, so open Peko right after instal
 |------|---------------|
 | [`settings.gradle.kts`](settings.gradle.kts) | The repositories the SDK needs |
 | [`app/build.gradle.kts`](app/build.gradle.kts) | The SDK and Hilt dependencies |
-| [`PartnerSampleApp.kt`](app/src/main/java/com/peko/partnersample/PartnerSampleApp.kt) | Initializing the SDK |
+| [`PartnerSampleApp.kt`](app/src/main/java/com/peko/partnersample/PartnerSampleApp.kt) | Initializing the SDK and setting its colors |
+| [`colors.xml`](app/src/main/res/values/colors.xml) | Setting the colors of the card payment page |
 | [`PekoTokenProvider.kt`](app/src/main/java/com/peko/partnersample/PekoTokenProvider.kt) | Where to request a token from your server |
 | [`MainScreen.kt`](app/src/main/java/com/peko/partnersample/MainScreen.kt) | Opening Peko, handling the result and logging out |
 
@@ -110,7 +111,7 @@ android {
 }
 
 dependencies {
-    implementation("com.pekopayment:pekosdk:1.02.01")
+    implementation("com.pekopayment:pekosdk:1.02.03")
 
     implementation("com.google.dagger:hilt-android:2.59.2")
     ksp("com.google.dagger:hilt-android-compiler:2.59.2")
@@ -154,6 +155,44 @@ Register the class in `AndroidManifest.xml`:
   directly on the Peko screen.
 - The environment can't be changed until the app restarts. Calling `initialize` again with a
   different one throws an `IllegalStateException`.
+
+#### Colors (optional)
+
+By default, the Peko screens use Peko's own colors. To match your app, pass a `PekoAppearance` when you
+initialize the SDK:
+
+```kotlin
+PekoSdk.initialize(
+    environment = if (BuildConfig.DEBUG) PekoEnvironment.STAGING else PekoEnvironment.PRODUCTION,
+    appearance = PekoAppearance(
+        primary = Color(0xFF0069B1),
+        primaryContainer = Color(0xFFE0EEF7),
+        secondary = Color(0xFFE12E56),
+        secondaryContainer = Color(0xFFFCE4EA),
+        onSecondaryContainer = Color(0xFF8A1531),
+        background = Color(0xFFF5F9FC),
+        surfaceContainerLow = Color(0xFFF0F5F9),
+        surfaceContainer = Color(0xFFEAF2F8),
+        surfaceContainerHigh = Color(0xFFE3EDF5),
+        surfaceContainerHighest = Color(0xFFDCE8F2),
+        inverseSurface = Color(0xFF1F2D38),
+    ),
+)
+```
+
+- Every color is optional. The names match Material 3's color roles, such as `primary`, `background` and
+  `onSurface`. The lighter shades follow `primary` and `secondary` unless you set them.
+- `iconBrand`, `iconNavigateBack` and `iconClose` set the brand icons, the back arrow and the close icon
+  of popups. They follow `primary` by default.
+- Use light backgrounds. The Peko screens don't have a dark mode.
+
+The card payment page takes its colors from resources instead. Override them in your app's `colors.xml`:
+
+```xml
+<color name="payment_sdk_pay_button_background_color">#FF0069B1</color>
+<color name="payment_sdk_pay_button_text_color">#FFFFFFFF</color>
+<color name="payment_sdk_progress_loader_color">#FF0069B1</color>
+```
 
 ### 4. Generate a token on your server
 
